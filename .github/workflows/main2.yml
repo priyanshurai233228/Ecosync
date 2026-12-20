@@ -1,0 +1,10 @@
+name: Second Workflow
+on: push #trigger point
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: This is first job of second file of first workflows
+        run: echo "Hello Bhai Log"
+      - name: This is second job of first workflows
+        run: echo "Bye Bhai log"
