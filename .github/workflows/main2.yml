@@ -10,4 +10,5 @@ jobs:
         run: echo "Hello Bhai Log"
       - name: This is second job of first workflows
         run: echo "Bye Bhai log"
-      
+      - name: fail job intentionally
+        run: exit 1  

@@ -8,6 +8,7 @@ on:
       - completed 
 jobs:
   validate-html-file:
+    # it help to protect the system file run through CI from the failed process completed i.e. if process completed and provides errors  
     if: ${{github.event.workflow_run.conclusion == 'success'}}
     runs-on: ubuntu-latest
     steps:
