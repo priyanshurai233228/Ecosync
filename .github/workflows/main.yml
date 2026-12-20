@@ -1,0 +1,11 @@
+name: Ecosync workflow
+on: workflow_dispatch
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Hello Github Action
+      run: echo "Hello from first workflow Action"
+    - name: Hello Github Action 2
+      run: echo "Hello from first workflow Action 2"  
+  
