@@ -1,5 +1,5 @@
 name: Ecosync workflow
-on: workflow_dispatch
+on: workflow_dispatch  #this is use for mannual run
 jobs:
   first-job:
     runs-on: ubuntu-latest
