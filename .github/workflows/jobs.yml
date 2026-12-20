@@ -1,6 +1,11 @@
 # Sequential job run
 name: Jobs-files
-on: workflow_dispatch
+on:
+  workflow_run:
+    # create a sequential dependencies on Second workflow
+    workflows: [Second Workflow]
+    types:
+      - completed 
 jobs:
   validate-html-file:
     runs-on: ubuntu-latest
@@ -10,7 +15,7 @@ jobs:
 
       - name: validate-html-file
         run: test -f index.html
- 
+
   validate-js-files:
     runs-on: ubuntu-latest
     steps:
@@ -22,14 +27,14 @@ jobs:
 
   validate-code:
     # needs: this is essential for run the validate-code job (synchronized)
-    needs: [validate-html-file,validate-js-files]
+    needs: [validate-html-file, validate-js-files]
     runs-on: ubuntu-latest
     steps:
       - name: get-repo-code
         uses: actions/checkout@v4
- 
+
       - name: validate-js-code
         run: node --check script.js
-      
+
       - name: validate-html-code
-        run: npx htmlhint index.html  
+        run: npx htmlhint index.html
